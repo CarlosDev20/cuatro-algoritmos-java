@@ -2,6 +2,10 @@
 
 Trabajo individual de Carlos Alberto Calle Benites para Análisis de Algoritmos (SI3337), Universidad Nacional de Piura. Cada ejercicio incluye un enunciado, una resolución y su implementación en Java. Los casos utilizan datos simulados para reproducir los resultados.
 
+## Probar en el navegador
+
+Abre la [página interactiva](https://carlosdev20.github.io/cuatro-algoritmos-java/) para probar los cuatro ejercicios con sus datos de ejemplo. Puedes cambiar las entradas y ver el recorrido o el cálculo. La página usa HTML, CSS y JavaScript. También puedes descargar el repositorio y abrir `index.html` en tu navegador.
+
 ## Ejercicios
 
 | Ejercicio | Archivo Java | Caso de estudio | Resultado esperado |
