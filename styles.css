@@ -64,3 +64,33 @@ tr:last-child td { background: var(--wash); }
   .exercise-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .masthead-content, .footer { flex-wrap: wrap; gap: .25rem 1rem; }
 }
+
+/* El recorrido ocupa el espacio principal. Los parámetros quedan a la derecha. */
+.hero { display: block; padding: 2rem 0 1.25rem; }
+.hero h1 { margin: .28rem 0 .52rem; font-size: clamp(2.45rem, 6vw, 4.3rem); }
+.hero-copy > p:last-child { max-width: 64ch; font-size: 1rem; margin: 0; }
+.exercise-nav { margin-bottom: 1.25rem; }
+.columns { grid-template-columns: minmax(0, 2.15fr) minmax(16rem, 1fr); }
+.visual { min-width: 0; border: 1px solid var(--line); border-radius: .6rem; overflow: hidden; background: #fbfaf5; }
+.scene-canvas { background: #fbfaf5; }
+.scene-canvas canvas { display: block; width: 100%; height: auto; aspect-ratio: 760 / 390; }
+.scene-caption { display: flex; align-items: baseline; justify-content: space-between; gap: .65rem; padding: .8rem .9rem; background: var(--wash); color: var(--ink); }
+.scene-caption p { margin: 0; min-height: 2.8em; font-size: .94rem; }
+.step-count { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--accent); font-weight: 750; }
+.scene-actions { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; padding: .78rem .9rem; background: #fffefa; border-top: 1px solid var(--line); }
+.scene-actions button, .scene-actions select, .presets button { min-height: 36px; font-size: .84rem; padding: .34rem .6rem; border-radius: .34rem; border: 1px solid var(--line); background: #fffefa; color: var(--ink); }
+.scene-actions [data-control="play"] { background: var(--accent); color: white; border-color: var(--accent); }
+.scene-actions button:disabled { opacity: .48; cursor: default; }
+.scene-actions label { font-size: .8rem; white-space: nowrap; margin-left: auto; }
+.result { margin-top: 1.05rem; }
+.result summary { font-weight: 700; cursor: pointer; color: var(--accent); }
+.presets { display: flex; flex-wrap: wrap; gap: .4rem; }
+.presets button { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 760px) {
+  .columns { grid-template-columns: 1fr; }
+  .scene-actions label { margin-left: 0; }
+}
+
+.enlaces { display: grid; grid-template-columns: 1fr 1fr; gap: .45rem; }
+.enlaces select { display: block; width: 100%; margin-top: .25rem; padding: .4rem; border: 1px solid var(--line); border-radius: .35rem; background: #fff; font: inherit; }
+.enlaces button { grid-column: 1 / -1; justify-self: start; padding: .38rem .6rem; color: var(--accent); background: var(--wash); }

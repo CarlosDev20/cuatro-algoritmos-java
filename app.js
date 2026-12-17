@@ -21,7 +21,7 @@ const configuracion = [
       const r = engine.rango(Number(d.get("desde")), Number(d.get("hasta")));
       const diagrama = engine.hojas.map((hoja, i) =>
         `<span class="${r.visitadas.includes(i) ? "active" : ""}">H${i + 1} [${hoja.join(", ")}]</span>`).join("<b aria-hidden=\"true\">→</b>");
-      const textos = { guardar: "se guarda", omitir: "se omite por estar por debajo del límite", detener: "supera el límite y termina la búsqueda" };
+      const textos = { guardar: "Se guarda", omitir: "Se omite por estar por debajo del límite", detener: "Supera el límite y termina la búsqueda" };
       const pasos = [`El límite inferior lleva a la hoja H${r.inicio + 1}.`,
         ...r.pasos.map(p => `H${p.hoja + 1}, clave ${p.clave}. ${textos[p.accion]}.`)];
       return resumen(r.encontrados.length ? `Actas encontradas · ${r.encontrados.join(", ")}` : "El intervalo no contiene actas.",
@@ -91,23 +91,33 @@ const configuracion = [
   }
 ];
 
+const opciones = letras.map((l, i) => `<option value="${l}">${paginas[i]}</option>`).join("");
+const controlesEnlaces = `<div class="presets" aria-label="Casos de PageRank">
+   <button type="button" data-preset="portal">Portal de la exposición</button>
+   <button type="button" data-preset="sin-guia">Nadie enlaza a la Guía</button>
+  </div>
+  <div class="enlaces"><div><label>Desde<select name="origen">${opciones}</select></label></div>
+  <div><label>Hacia<select name="destino">${opciones}</select></label></div>
+  <button type="button" data-enlazar>Agregar enlace</button></div>`;
+const simuladores = new Map();
 const nav = document.querySelector("#navegacion");
 const paneles = document.querySelector("#ejercicios");
 nav.innerHTML = configuracion.map((c, i) => `<button type="button" data-tab="${c.id}" aria-controls="${c.id}" aria-pressed="${i === 0}">${c.tab}</button>`).join("");
 paneles.innerHTML = configuracion.map((c, i) => `<section class="exercise" id="${c.id}" data-id="${c.id}" aria-labelledby="titulo-${c.id}" ${i ? "hidden" : ""}>
   <header><p class="eyebrow">${c.contexto}</p><h2 id="titulo-${c.id}">${c.titulo}</h2><p>${c.intro}</p></header>
   <div class="columns">
-    <form class="panel"><h3>Datos del ejercicio</h3>${c.campos}
+    <div class="visual" aria-label="Simulación"></div>
+    <form class="panel"><h3>Datos del ejercicio</h3>${c.campos}${c.id === "pagerank" ? controlesEnlaces : ""}
       <div class="actions"><button type="submit">Ejecutar</button><button type="reset">Restablecer</button></div>
       <p class="links"><a href="https://github.com/CarlosDev20/cuatro-algoritmos-java/blob/main/PSEUDOCODIGO.md#${c.pseudo}">Pseudocódigo</a> · <a href="https://github.com/CarlosDev20/cuatro-algoritmos-java/blob/main/${c.java}">Código Java ↗</a></p>
     </form>
-    <section class="panel result" aria-label="Resultado"><h3>Resultado y recorrido</h3><div class="salida" aria-live="polite"></div></section>
   </div>
+  <details class="panel result"><summary>Ver resultado y explicación</summary><div class="salida" aria-live="polite"></div></details>
 </section>`).join("");
 
 function mostrar(id) {
   nav.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.tab === id)));
-  paneles.querySelectorAll(".exercise").forEach(s => { s.hidden = s.id !== id; });
+  paneles.querySelectorAll(".exercise").forEach(s => { s.hidden = s.id !== id; if (s.hidden) simuladores.get(s.id)?.pausar(); });
 }
 nav.addEventListener("click", e => {
   const b = e.target.closest("button[data-tab]");
@@ -117,8 +127,12 @@ for (const c of configuracion) {
   const sec = document.getElementById(c.id);
   const form = sec.querySelector("form");
   const salida = sec.querySelector(".salida");
+  const visor = Visualizador.montaje(sec.querySelector(".visual"), c.id);
+  simuladores.set(c.id, visor);
   const ejecutar = () => {
-    try { salida.innerHTML = c.calcular(new FormData(form)); }
+    const datos = new FormData(form);
+    visor.cargar(datos);
+    try { salida.innerHTML = c.calcular(datos); }
     catch (error) {
       const aviso = document.createElement("p");
       aviso.className = "error";
@@ -126,6 +140,23 @@ for (const c of configuracion) {
       salida.replaceChildren(aviso);
     }
   };
+  if (c.id === "pagerank") {
+    const presets = { portal: ["B,C", "C", "A"], "sin-guia": ["B", "A", "A"] };
+    form.addEventListener("click", e => {
+      const preset = e.target.closest("[data-preset]");
+      if (preset) {
+        letras.forEach((l, i) => { form.elements.namedItem(l).value = presets[preset.dataset.preset][i]; });
+        ejecutar();
+      } else if (e.target.closest("[data-enlazar]")) {
+        const origen = form.elements.namedItem("origen").value;
+        const destino = form.elements.namedItem("destino").value;
+        const input = form.elements.namedItem(origen);
+        const previos = input.value.split(",").map(s => s.trim().toUpperCase()).filter(Boolean);
+        input.value = [...new Set([...previos, destino])].join(",");
+        ejecutar();
+      }
+    });
+  }
   form.addEventListener("submit", e => { e.preventDefault(); ejecutar(); });
   form.addEventListener("reset", () => setTimeout(ejecutar, 0));
   ejecutar();
