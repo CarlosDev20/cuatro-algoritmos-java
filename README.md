@@ -4,22 +4,62 @@ Trabajo individual de Carlos Alberto Calle Benites para Análisis de Algoritmos 
 
 ## Ejercicios
 
-| Ejercicio | Caso de estudio | Resultado esperado |
-|---|---|---|
-| [Árbol B+](PSEUDOCODIGO.md#1-árbol-b) | Recuperar actas de ayuda en Piura en el intervalo inclusivo [42, 68] | 42, 55, 60 y 68 |
-| [PageRank](PSEUDOCODIGO.md#2-pagerank) | Estimar la visibilidad de una guía contra estafas navideñas | Guía > Inicio > Avisos |
-| [Matrices encadenadas](PSEUDOCODIGO.md#3-matrices-encadenadas) | Reducir el costo de procesar matrices de lluvias en Piura | 2 500 multiplicaciones con (AB)C |
-| [Skip List](PSEUDOCODIGO.md#4-skip-list) | Consultar un expediente de suplantación | Existe el 53 y el 52 está ausente |
+| Ejercicio | Archivo Java | Caso de estudio | Resultado esperado |
+|---|---|---|---|
+| [Árbol B+](PSEUDOCODIGO.md#1-árbol-b) | [`ArbolBMas.java`](ArbolBMas.java) | Recuperar actas de ayuda en Piura en el intervalo inclusivo [42, 68] | 42, 55, 60 y 68 |
+| [PageRank](PSEUDOCODIGO.md#2-pagerank) | [`PageRank.java`](PageRank.java) | Estimar la visibilidad de una guía contra estafas navideñas | Guía > Inicio > Avisos |
+| [Matrices encadenadas](PSEUDOCODIGO.md#3-matrices-encadenadas) | [`MatricesEncadenadas.java`](MatricesEncadenadas.java) | Reducir el costo de procesar matrices de lluvias en Piura | 2 500 multiplicaciones con (AB)C |
+| [Skip List](PSEUDOCODIGO.md#4-skip-list) | [`SkipList.java`](SkipList.java) | Consultar un expediente de suplantación | Existe el 53 y el 52 está ausente |
 
-## Ejecutar en Java
+## Instalación y ejecución en tu computadora
 
-Requisito JDK 17 o posterior. Desde la raíz del repositorio, ejecuta:
+### 1. Instala Java
 
-```sh
-java CuatroAlgoritmos.java
+Los ejercicios requieren el **JDK 17 o posterior**. En Windows puedes instalar el JDK 17 desde PowerShell con este comando:
+
+```powershell
+winget install --id Microsoft.OpenJDK.17 -e
 ```
 
-El programa imprime el recorrido y los resultados de los cuatro ejercicios. También comprueba el intervalo inclusivo del árbol B+, el orden final de PageRank, el mínimo de matrices y la presencia del expediente 53 y la ausencia del 52. El [código fuente](CuatroAlgoritmos.java) reúne los cuatro métodos en una clase y no requiere dependencias externas.
+Si tu equipo no tiene `winget`, usa el instalador para Windows. En macOS o Linux, elige el paquete que corresponda a tu sistema. [Instalación oficial de Microsoft Build of OpenJDK](https://learn.microsoft.com/java/openjdk/install)
+
+Al terminar, abre una terminal nueva y comprueba que ambos comandos muestran una versión 17 o posterior.
+
+```sh
+java -version
+javac -version
+```
+
+### 2. Descarga los ejercicios
+
+En GitHub, pulsa **Code → Download ZIP**, extrae el ZIP y abre una terminal en la carpeta que contiene los cuatro archivos `.java`. En Windows puedes abrir la carpeta en el Explorador, hacer clic en la barra de direcciones, escribir `powershell` y pulsar Enter.
+
+Si ya tienes Git instalado, también puedes descargar el repositorio desde la terminal.
+
+```sh
+git clone https://github.com/CarlosDev20/cuatro-algoritmos-java.git
+cd cuatro-algoritmos-java
+```
+
+### 3. Ejecuta el ejercicio que quieras
+
+Desde esa carpeta, usa uno de estos comandos. Cada archivo tiene su propio `main` e incluye los datos del ejercicio.
+
+```sh
+java ArbolBMas.java
+java PageRank.java
+java MatricesEncadenadas.java
+java SkipList.java
+```
+
+Puedes ejecutar los archivos directamente con el JDK. Si quieres practicar la compilación explícita, prueba con el árbol B+.
+
+```sh
+javac -encoding UTF-8 ArbolBMas.java
+java ArbolBMas
+```
+
+Si PowerShell indica que `java` no se reconoce, abre una terminal nueva y repite `java -version`. Si indica que no encuentra el archivo, comprueba que estás en la carpeta que contiene los `.java`.
 
 ## Guía visual
 
